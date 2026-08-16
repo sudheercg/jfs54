@@ -1,0 +1,77 @@
+Create a Form Registration Form:
+
+- registration.html
+
+form action = "register"  method ="post"
+ - First Name
+ <input type="text" name="firstName">
+ - Last name
+ <input type ="text" name ="lastName">
+ 
+ - Age
+ - course
+ 
+ Submit
+ 
+ Create a Servlet - RegiserServlet
+ create a doPost(HttpServletRequest request, HttpServletResponse response)
+ 
+ 
+ String firstName = request.getParameter("firstName");
+ String lastName = request.getParameter("lastName");
+ 
+ PrintWriter writer = response.getWriter();
+ response.contentType("text/html");
+ 
+ writer.println("FirstName: "+firstName);
+ 
+  writer.println("LastName: "+lastName);
+  
+  On clicking the submit button, display all the submitted details in the browser as follows: 
+ 
+ Registered User
+ 
+ First Name :   Raj 
+ Last Name  :   Kumar
+ Age        :   22
+ Course     :   JFS
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

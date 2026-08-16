@@ -1,0 +1,203 @@
+Servlets
+========
+
+A Servlet is a server side program which is used
+to process a client request and to generate
+the response for the client. 
+
+Servlets needs a Server. 
+eg. Tomcat,Weblogic, Websphere, jBoss,  Glassfish etc.
+
+Servlets needs Servlet API which is provided
+by the Server.
+
+Servlet API:
+------------
+http://localhost:8080/servletapp/hello
+
+
+ServletContext:
+
+- ServletContext is an object created by the web container
+   for entire web application. 
+   
+ - It provides information which needs to be shared in 
+   multiple servlets of the same application
+   
+ - We use SErvletContext to share data across all servlets of the 
+   application. 
+   
+ - We get the ServletContext object by calling the method: 
+    - getServletContext();
+
+- ServletContext parameters can be created in web.xml.
+    syntax:
+    
+      <context-param>
+        <param-name>nameoftheparameter</param
+        <param-value>parametervalue</param-value>
+      </context-param>
+
+eg: <context-param>
+       <param-name>companyName</param-name>
+       <param-value>Codegnan IT Solutions</param-value>
+    </context-param>
+
+
+ServletConfig: 
+==============
+ServletConfig object is used to store Servlet specific parameters.
+EAch Servlet will have its own ServletConfig object. 
+ServletConfig parameters must be declared inside the Servlet tag og web.xml/
+It can also be declared by using annotation. 
+
+Syntax: 
+
+<init-param>
+       <param-name>nameoftheparameter</param-name>
+        <param-value>parametervalue</param-value>
+</init-param>
+
+ServletConfig object is accessed using getServletConfig()
+getServletConfig() method returns ServletConfig object. 
+
+
+forward vs sendRedirect
+=======================
+
+forward(): 
+Transfers the same request and response objects from one server side resource(servlet)
+to another resource with in the same application. 
+
+The browser is not asked to make another request. 
+
+The forward() method is available in RequestDispatcher. 
+We get the RequestDispatcher object by calling 
+  
+  RequestDispatcher rd = request.getRequestDispatcher("/resource");
+  rd.forward(request,response);
+  
+sendRedirect(): 
+It sends a redirect response to the browser, it tells the browser to make
+a new Http Request to another URL. 
+
+   response.sendRedirect("targetresource");
+   
+The browser recieves the redirect request and sends a new request. 
+
+2. when forward() method is used redirection happens directly at the server. 
+   when sendRedirect() is used, redirection happens at client/browser side
+   The Server sends the HTTPStatus code 302 to the browser. 
+   302 status code tells the browser to create new request object and send to the 
+   target resouce. 
+
+3. when forward() is used, only one request object will be created.
+   when sendRedirect() uses two requests. 
+   
+4. when forward() is used, request object will be available at target resource
+   when sendRedirect() is used, original request will not be availble at target reouurce
+   
+5. when forward() is used, browser url will not change
+   when sendRedirect() browser url changes
+   
+6. forward() is slightly faster
+   sendRedirect() is slightly slower because of additional request. 
+   
+7. forward() cannot be used to navigate to external web application, it works in the same
+    application. 
+    
+   sendRedirect is used to navigate to external application also. 
+   
+   
+8. forward() is generally used to pass request data to another Servlet/JSP
+   sendRedirect() - when POST request is successful , to move to browser to another URL> 
+   
+For example: 
+  If we have two Servlets, RegisterServlet and SuccessServlet
+    Once Registration is successful from RegisterServlet 
+    it has to redirect user to SuccessServlet.
+    
+   When forward() method is used in RegisterServlet  the flow:    
+    
+  Browser(sends request to RegisterServlet)
+   |
+   | POST /register
+   v
+ RegisterServlet
+   |(successful registration)
+   | forward(request, response)
+   | SAME REQUEST
+   v
+SuccessServlet  (Prints the message successfully registered)
+
+When sendRedirect isUsed: 
+===========================
+  Browser
+   |
+   | POST /register
+   v
+RegisterServlet
+   |
+   | response.sendRedirect("success")
+   v
+Browser (recieves 302 status from Server)
+   |
+   | NEW GET /success
+   v
+SuccessServlet
+
+    
+    
+    
+    
+    
+    
+    
+    
+
+
+    
+   
+   
+   
+   
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="https://jakarta.ee/xml/ns/jakartaee" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd" id="WebApp_ID" version="6.0">
+  <display-name>servletdemo</display-name>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>index.xhtml</welcome-file>
+    <welcome-file>default.html</welcome-file>
+    <welcome-file>default.jsp</welcome-file>
+    <welcome-file>default.htm</welcome-file>
+    <welcome-file>default.xhtml</welcome-file>
+  </welcome-file-list>
+  
+  
+<context-param>
+   <param-name>companyName</param-name>
+   <param-value>Codegnan IT Solutions</param-value>
+</context-param>
+  
+  
+  <context-param>
+   <param-name>supportEmail</param-name>
+   <param-value>support@codegnan.com</param-value>
+</context-param>
+  
+  
+  
+  <servlet>
+   
+   <servlet-name>ContextDemoServlet</servlet-name>
+   <servlet-class>com.codegnan.servlets.ContextDemoServlet</servlet-class>
+      
+    <init-param>
+       <param-name>department</param-name>
+       <param-value>Sales</param-value>
+    </init-param>
+    
+    <init-param>
+      <param-name>location</param-name>
+      <param-value>KPHB</param-value>
+    </init-param>
+    
+  </servlet>
+  
+  
+  <servlet-mapping>
+      <servlet-name>ContextDemoServlet</servlet-name>
+      <url-pattern>/contextdemo</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <servlet-name>HelloServlet</servlet-name>
+    <servlet-class>com.codegnan.servlets.HelloServlet</servlet-class>
+  </servlet>
+  
+  <servlet-mapping>
+      <servlet-name>HelloServlet</servlet-name>
+      <url-pattern>/hello</url-pattern>
+  </servlet-mapping>
+  
+  
+  <servlet>
+    <servlet-name>LoginServlet</servlet-name>
+    <servlet-class>com.codegnan.servlets.LoginServlet</servlet-class> 
+  </servlet>
+  
+  <servlet-mapping>
+   <servlet-name>LoginServlet</servlet-name>
+   <url-pattern>/login</url-pattern>
+  </servlet-mapping>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</web-app>
